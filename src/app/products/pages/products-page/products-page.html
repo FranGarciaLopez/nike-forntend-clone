@@ -1,0 +1,22 @@
+<div *ngIf="loading()">Loading products...</div>
+
+<div *ngIf="error()" class="error">{{ error() }}</div>
+<h1>Nuevos productos ({{ products().length }})</h1>
+<div *ngIf="!loading() && !error()" class="products">
+  <div class="product" *ngFor="let product of products()">
+    <a routerLink="/products/{{ product.id }}">
+      <img [src]="product.image" alt="{{ product.title }}" />
+    </a>
+    <div class="product-details">
+      <h3>{{ product.title }}</h3>
+      <div class="tags">
+        <span class="tag" *ngFor="let tag of product.tags">{{ tag }}</span>
+      </div>
+      <p class="product-price">{{ product.price }} €</p>
+    </div>
+  </div>
+  
+  <div class="promotional-image-container">
+    <img class="promotional-image" src="/image.gif" loading="lazy" alt="Promotional Image" />
+  </div>
+</div>

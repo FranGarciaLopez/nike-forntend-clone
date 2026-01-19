@@ -1,0 +1,26 @@
+<div class="product-details-page">
+       <div *ngIf="!productDetails">Loading product details...</div>
+       <div *ngIf="productDetails" class="product-details-section">
+              <section class="section-images">
+                     <div class="gallery-image">
+                            <img *ngFor="let image of productDetails.images" [src]="image" [alt]="productDetails.title" class="gallery-thumb" />
+
+                     </div>
+                     <div class="main-image">
+                            <img [src]="productDetails.thumbnail" [alt]="productDetails.title" class="main-image" />
+                     </div>
+              </section>
+              <section class="section-info">
+                     <h1>{{ productDetails.title }}</h1>
+                     <p class="brand">{{ productDetails.brand }}</p>
+                     <p class="description">{{ productDetails.description }}</p>
+                     <div class="price-section">
+                            <span class="price">${{ productDetails.price }}</span>
+                            <span class="discount" *ngIf="productDetails.discountPercentage">{{ productDetails.discountPercentage }}% OFF</span>
+                     </div>
+                     <p class="rating">Rating: {{ productDetails.rating }} ⭐</p>
+                     <p class="stock">Stock: {{ productDetails.stock }}</p>
+                     <p class="category">Category: {{ productDetails.category }}</p>
+              </section>
+       </div>
+</div>

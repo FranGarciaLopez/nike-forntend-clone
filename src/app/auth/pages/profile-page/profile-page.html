@@ -1,0 +1,89 @@
+<div class="profile-container">
+       @if (loading) {
+       <div class="skeleton-profile">
+              <div class="skeleton skeleton-avatar"></div>
+              <div class="skeleton skeleton-name"></div>
+              <div class="skeleton skeleton-email"></div>
+              <div class="skeleton skeleton-section"></div>
+              <div class="skeleton skeleton-section"></div>
+       </div>
+       } @else if (user) {
+       <div class="profile-content">
+              <div class="profile-header">
+                     <div class="avatar-section">
+                            <img [src]="user.image" [alt]="user.username" class="avatar" />
+                     </div>
+                     <div class="user-info">
+                            <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+                            <p class="username">@{{ user.username }}</p>
+                            <p class="email">{{ user.email }}</p>
+                     </div>
+              </div>
+
+              <div class="profile-sections">
+                     <div class="section">
+                            <h2>Personal Information</h2>
+                            <div class="info-grid">
+                                   <div class="info-item">
+                                          <span class="label">First Name</span>
+                                          <span class="value">{{ user.firstName }}</span>
+                                   </div>
+                                   <div class="info-item">
+                                          <span class="label">Last Name</span>
+                                          <span class="value">{{ user.lastName }}</span>
+                                   </div>
+                                   <div class="info-item">
+                                          <span class="label">Gender</span>
+                                          <span class="value">{{ user.gender }}</span>
+                                   </div>
+                                   @if (user.birthDate) {
+                                   <div class="info-item">
+                                          <span class="label">Birth Date</span>
+                                          <span class="value">{{ user.birthDate }}</span>
+                                   </div>
+                                   } @if (user.phone) {
+                                   <div class="info-item">
+                                          <span class="label">Phone</span>
+                                          <span class="value">{{ user.phone }}</span>
+                                   </div>
+                                   }
+                            </div>
+                     </div>
+
+                     <div class="section">
+                            <h2>Account Settings</h2>
+                            <div class="action-buttons">
+                                   <button class="btn-secondary">Edit Profile</button>
+                                   <button class="btn-secondary">Change Password</button>
+                                   <button class="btn-danger" (click)="logout()">Logout</button>
+                            </div>
+                     </div>
+              </div>
+
+              <div class="interests-section section">
+                     <h2>Intereses</h2>
+
+                     @if (userInterests.length > 0) {
+                       <p class="interests-description">Añade tus intereses para ver una colección de productos basada en tus preferencias.</p>
+                       <div class="interests-grid">
+                         <div class="interest-card" *ngFor="let interest of userInterests">
+                           <div class="interest-content">
+                             <div class="interest-icon">🏷️</div>
+                             <h3>{{ interest }}</h3>
+                             <button class="btn-interest">Explorar</button>
+                           </div>
+                         </div>
+                       </div>
+                     } @else {
+                       <p class="interests-empty">Añade tus intereses para ver una colección de productos basada en tus preferencias</p>
+                       <button class="btn-primary">Añadir intereses</button>
+                     }
+              </div>
+       </div>
+       } @else {
+       <div class="error-state">
+              <p>Failed to load profile. Please try again.</p>
+              <button routerLink="/login" class="btn-primary">Go to Login</button>
+       </div>
+       }
+</div>

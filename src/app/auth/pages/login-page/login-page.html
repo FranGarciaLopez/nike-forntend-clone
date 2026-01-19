@@ -1,0 +1,32 @@
+<div class="login-container">
+       <h1>Login</h1>
+
+       <p>Test credentials: <strong>emilys</strong> / <strong>emilyspass</strong></p>
+       @if (loading) {
+              <div class="skeleton-form">
+                     <div class="skeleton skeleton-input"></div>
+                     <div class="skeleton skeleton-input"></div>
+                     <div class="skeleton skeleton-button"></div>
+                     <div class="skeleton skeleton-link"></div>
+              </div>
+       } @else {
+              <form [formGroup]="loginForm" (ngSubmit)="submit()">
+                     <input placeholder="Username" formControlName="email" />
+                     <input type="password" placeholder="Password" formControlName="password" />
+
+                     @if (error) {
+                     <p class="error">{{ error }}</p>
+                     }
+
+                     <button type="submit" [disabled]="loginForm.invalid">
+                            Login
+                     </button>
+
+                     <a routerLink="/register">Create account</a>
+              </form>
+       }
+
+       <p>Al continuar, aceptas los Términos de uso de Nike y confirmas que has leído la Política de privacidad de Nike.
+       </p>
+
+</div>

@@ -1,0 +1,21 @@
+<h1>Register</h1>
+
+<p>Introduce tu dirección de correo electrónico para crear una cuenta.</p>
+
+<form [formGroup]="registerForm" (ngSubmit)="submit()">
+
+       <input placeholder="Name" formControlName="name" />
+       <input placeholder="Email" formControlName="email" />
+       <input type="password" placeholder="Password" formControlName="password" />
+       <input type="password" placeholder="Confirm Password" formControlName="confirmPassword" />
+
+       @if (error) {
+              <p class="error">{{ error }}</p>
+       }
+
+       <button type="submit" [disabled]="registerForm.invalid">
+              Register
+       </button>
+
+       <a routerLink="/login">Already have an account? Login</a>
+</form>

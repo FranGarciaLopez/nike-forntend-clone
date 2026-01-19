@@ -1,0 +1,41 @@
+.breadcrumb {
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #111;
+      text-decoration: underline;
+    }
+  }
+
+  .separator {
+    color: #999;
+  }
+
+  .current {
+    color: #111;
+    font-weight: 500;
+  }
+}

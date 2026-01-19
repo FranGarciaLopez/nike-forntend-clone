@@ -1,1 +1,30 @@
 /* You can add global styles to this file, and also import other style files */
+
+// Hide nav and promotional content on auth pages
+body.auth-page {
+  .spacer,
+  app-nav,
+  .promotional-image-mobile {
+    display: none !important;
+  }
+}
+
+// Fallback: Also hide when auth page components are present
+.page-layout:has(app-login-page) app-nav,
+.page-layout:has(app-register-page) app-nav,
+.page-layout:has(app-profile-page) app-nav {
+  display: none !important;
+}
+
+.page-layout:has(app-login-page) .promotional-image-mobile,
+.page-layout:has(app-register-page) .promotional-image-mobile,
+.page-layout:has(app-profile-page) .promotional-image-mobile {
+  display: none !important;
+}
+
+body.auth-page .spacer,
+.content:has(app-login-page) .spacer,
+.content:has(app-register-page) .spacer,
+.content:has(app-profile-page) .spacer {
+  display: none !important;
+}

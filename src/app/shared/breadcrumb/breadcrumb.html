@@ -1,0 +1,13 @@
+<nav class="breadcrumb" aria-label="Breadcrumb">
+       <ol>
+       <li *ngFor="let crumb of breadcrumbs; let last = last">
+       <ng-container *ngIf="!last; else lastBreadcrumb">
+              <a>{{ crumb.label }}</a>
+              <span class="separator">/</span>
+       </ng-container>
+       <ng-template #lastBreadcrumb>
+              <span class="current">{{ crumb.label }}</span>
+       </ng-template>
+       </li>
+       </ol>
+</nav>

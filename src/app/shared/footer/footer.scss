@@ -1,0 +1,100 @@
+.separator {
+       border-top: 1px solid #e5e7eb;
+       margin: 24px 0;
+}
+
+.footer {
+       text-align: left;
+       padding: 16px 0;
+       font-size: 0.875rem;
+       color: #6b7280;
+}
+
+.footer-content {
+       display: flex;
+       flex-direction: column;
+       gap: 16px;
+}
+
+.footer-section {
+       flex: 1;
+}
+
+.footer-section h3 {
+       font-size: 1rem;
+       font-weight: 600;
+       color: #111827;
+       margin-bottom: 8px;
+}
+
+.dropdown-icon {
+       display: inline-block;
+       margin-left: 8px;
+}
+
+
+.footer-bottom {
+       margin-top: 16px;
+       font-size: 0.8rem;
+       color: #464647;
+       display: flex;
+       flex-direction: column;
+       gap: 4px;
+}
+
+@media (min-width: 1200px) {
+       .footer-content {
+              display: flex;
+              flex-direction: row;
+       }
+
+       .dropdown-icon {
+              display: none;
+       }
+
+       .footer-bottom {
+              display: flex;
+              flex-direction: row;
+              justify-content: space-between;
+       }
+}
+
+.footer-links {
+       list-style: none;
+       padding: 0;
+}
+
+.footer-links li {
+       color: #83888c;
+       font-weight: bold;
+       margin-bottom: 1rem;
+}
+
+.footer-links.expanded {
+       display: block;
+       max-height: none;
+       transition: max-height 0.3s ease;
+}
+
+@media (max-width: 1199px) {
+       .footer-links {
+              display: none;
+              max-height: 0;
+              overflow: hidden;
+              transition: max-height 0.3s ease;
+       }
+}
+
+// transition footer links
+
+.footer-links {
+       transition: max-height 0.3s ease;
+}
+
+.dropdown-icon svg {
+       width: 12px;
+       height: 12px;
+       fill: currentColor;
+       
+       transition: transform 0.2s;
+}
