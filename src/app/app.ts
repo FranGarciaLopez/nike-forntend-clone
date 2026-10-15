@@ -16,23 +16,25 @@ import { filter } from 'rxjs';
 export class App {
   protected readonly title = signal('ecommerce-frontend');
   private currentUrl = signal('');
-  
+
   // Create a computed signal that depends on authService's signal
   isAuthenticated = computed(() => this.authService.isAuthenticated());
-  
+
   showPromotionalImage = computed(() => {
     const url = this.currentUrl();
     const hideOnRoutes = ['/login', '/register'];
-    
+
     // If URL is empty, hide everything by default (SSR safe)
     if (!url || url === '') {
       return false;
     }
-    
+
     // Check if current URL starts with any hide route
     const shouldHide = hideOnRoutes.some(route => url.startsWith(route));
     return !shouldHide;
   });
+
+  isLandingPage = computed(() => this.currentUrl().split(/[?#]/)[0] === '/');
 
   constructor(
     private router: Router,
@@ -43,7 +45,7 @@ export class App {
   ) {
     // Set initial URL
     let initialUrl = '';
-    
+
     if (isPlatformBrowser(this.platformId)) {
       // In browser, use router URL or window location
       initialUrl = this.router.url || window.location.pathname;
@@ -51,10 +53,10 @@ export class App {
       // On server, try to get URL from router
       initialUrl = this.router.url || '';
     }
-    
+
     this.currentUrl.set(initialUrl);
     this.updateBodyClass(initialUrl);
-    
+
     // Listen to navigation changes
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
@@ -68,10 +70,10 @@ export class App {
     if (!isPlatformBrowser(this.platformId)) {
       return; // Skip on server
     }
-    
+
     const body = this.document.body;
     const isAuthPage = url.startsWith('/login') || url.startsWith('/register');
-    
+
     if (isAuthPage) {
       this.renderer.addClass(body, 'auth-page');
     } else {

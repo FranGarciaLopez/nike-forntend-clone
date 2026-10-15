@@ -1,6 +1,5 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { link } from 'node:fs';
 
 @Component({
   selector: 'app-nav',

@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectorRef } from '@angular/core';
+import { localImage } from '../../services/product';
 
 interface productDetails {
   id: number;
@@ -28,7 +29,7 @@ export class ProductDetailPage {
   productId: string | null = null;
   productDetails: productDetails | null = null;
   loading = true;
-  
+
   constructor(private route: ActivatedRoute, private http: HttpClient, private cdr: ChangeDetectorRef) {
     this.productId = this.route.snapshot.paramMap.get('id');
     this.fetchProductDetails(this.productId);
@@ -37,12 +38,13 @@ export class ProductDetailPage {
 
   fetchProductDetails(productId: string | null = this.productId): void {
     if (!productId) return;
-    
+
     this.http
       .get<productDetails>(`https://dummyjson.com/products/${productId}`)
       .subscribe({
         next: (data) => {
-          this.productDetails = data;
+          const image = localImage(data.id);
+          this.productDetails = { ...data, thumbnail: image, images: [image] };
           this.loading = false;
           this.cdr.detectChanges();
         },
